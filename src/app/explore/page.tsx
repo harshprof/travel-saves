@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { fetchAllSaves, searchSaves } from '@/frontend/api/saveApi';
 import FilterBar from '@/components/FilterBar';
@@ -9,7 +9,7 @@ import TravelCard from '@/components/TravelCard';
 import { TravelSaveFilters, TravelSave } from '@/frontend/types/travel';
 import { saveSearchHistory } from '@/frontend/utils/localStorage';
 
-export default function ExplorePage() {
+function ExplorePageContent() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
 
@@ -106,5 +106,19 @@ export default function ExplorePage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function ExplorePage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      }
+    >
+      <ExplorePageContent />
+    </Suspense>
   );
 }

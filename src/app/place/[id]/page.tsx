@@ -255,8 +255,8 @@ export default function DetailPage() {
             {/* Metadata */}
             <div className="pt-8 border-t text-sm text-gray-500">
               <p>
-                Created: {new Date(save.createdAt).toLocaleDateString()} |
-                Updated: {new Date(save.updatedAt).toLocaleDateString()}
+                Created: {save.createdAt ? new Date(save.createdAt).toLocaleDateString() : 'N/A'} |
+                Updated: {save.updatedAt ? new Date(save.updatedAt).toLocaleDateString() : 'N/A'}
               </p>
             </div>
           </div>
